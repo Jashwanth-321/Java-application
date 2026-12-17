@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spice Route · Kitchen Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <span class="logo" aria-hidden="true">🍛</span>
+            <div>
+                <h1>Spice Route</h1>
+                <p>Kitchen dashboard</p>
+            </div>
+        </div>
+        <nav>
+            <a href="index.html">Menu</a>
+            <a href="admin.html" class="active">Kitchen</a>
+        </nav>
+    </header>
+
+    <main class="dashboard">
+        <section class="stats" id="stats" aria-label="Order summary"></section>
+
+        <section class="panel">
+            <div class="panel-head">
+                <h2>Orders</h2>
+                <span class="muted" id="last-updated"></span>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Time</th>
+                            <th>Customer</th>
+                            <th>Table</th>
+                            <th>Items</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orders-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-head">
+                <h2>Menu availability</h2>
+                <span class="muted">Toggle items that are out of stock</span>
+            </div>
+            <div id="menu-admin" class="menu-admin-grid"></div>
+        </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="admin.js"></script>
+</body>
+</html>

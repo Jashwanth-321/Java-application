@@ -1,0 +1,37 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: restaurant
+      POSTGRES_USER: restaurant
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-restaurant}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U restaurant -d restaurant"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api-server:
+    build: ./backend
+    environment:
+      PORT: "8080"
+      DATABASE_URL: jdbc:postgresql://db:5432/restaurant
+      DB_USER: restaurant
+      DB_PASSWORD: ${DB_PASSWORD:-restaurant}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  restaurant-web:
+    build: ./frontend
+    ports:
+      - "8081:80"
+    depends_on:
+      - api-server
+    restart: unless-stopped
+
+volumes:
+  db-data:

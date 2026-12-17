@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spice Route · Order Online</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <span class="logo" aria-hidden="true">🍛</span>
+            <div>
+                <h1>Spice Route</h1>
+                <p>Authentic Indian kitchen</p>
+            </div>
+        </div>
+        <nav>
+            <a href="index.html" class="active">Menu</a>
+            <a href="admin.html">Kitchen</a>
+        </nav>
+    </header>
+
+    <main class="layout">
+        <section class="menu-section">
+            <div class="hero">
+                <h2>Hungry? Order in a few taps.</h2>
+                <p>Freshly cooked, served hot.</p>
+            </div>
+            <div id="categories" class="chips" role="tablist"></div>
+            <div id="menu-grid" class="menu-grid">
+                <p class="muted">Loading menu…</p>
+            </div>
+        </section>
+
+        <aside class="cart" aria-label="Your order">
+            <h2>Your Order</h2>
+            <div id="cart-items" class="cart-items">
+                <p class="muted">Your cart is empty.</p>
+            </div>
+            <form id="order-form" class="order-form">
+                <label>
+                    Name
+                    <input name="customerName" required maxlength="120" placeholder="Your name">
+                </label>
+                <label>
+                    Table number
+                    <input name="tableNumber" type="number" min="1" placeholder="Optional">
+                </label>
+                <div class="totals">
+                    <span>Total</span>
+                    <strong id="cart-total">₹0</strong>
+                </div>
+                <button type="submit" class="btn primary" id="place-order" disabled>Place order</button>
+            </form>
+        </aside>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+</body>
+</html>
